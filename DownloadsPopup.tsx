@@ -1,0 +1,15 @@
+import React, {useState} from 'react';
+import {Pressable, ScrollView, StyleSheet, Text, TVFocusGuideView, View} from 'react-native';
+import {X} from 'lucide-react-native';
+
+export type Download = {id:string;title:string;progress:number;downloaded:string;size:string;speed:string;eta:string};
+
+export default function DownloadsPopup({downloads,onClose}:{downloads:Download[];onClose:()=>void}){
+ const[closeFocused,setCloseFocused]=useState(false);
+ return <View style={styles.overlay}><Pressable accessible={false} focusable={false} onPress={onClose} style={StyleSheet.absoluteFill}/><TVFocusGuideView autoFocus trapFocusLeft trapFocusRight trapFocusUp trapFocusDown style={styles.popup}>
+  <View style={styles.header}><Text style={styles.title}>Downloads</Text><Pressable focusable onFocus={()=>setCloseFocused(true)} onBlur={()=>setCloseFocused(false)} onPress={onClose} style={[styles.close,closeFocused&&styles.closeFocused]}><X size={20} color={closeFocused?'#f5a20a':'#f5f5f5'}/></Pressable></View>
+  {downloads.length===0?<View style={styles.emptyWrap}><Text style={styles.empty}>No active downloads</Text></View>:<ScrollView style={styles.list} contentContainerStyle={styles.listContent}>{downloads.map(download=><View key={download.id} style={styles.item}><View style={styles.itemHeading}><Text numberOfLines={1} style={styles.itemTitle}>{download.title}</Text><Text style={styles.percent}>{Math.floor(download.progress)}%</Text></View><View style={styles.track}><View style={[styles.progress,{width:`${Math.max(0,Math.min(100,download.progress))}%`}]}/></View><View style={styles.itemMeta}><Text numberOfLines={1} style={styles.meta}>{download.downloaded} / {download.size} ({download.eta})</Text><Text style={styles.meta}>{download.speed}/s</Text></View></View>)}</ScrollView>}
+ </TVFocusGuideView></View>;
+}
+
+const styles=StyleSheet.create({overlay:{position:'absolute',top:0,right:0,bottom:0,left:0,zIndex:20},popup:{position:'absolute',top:72,right:22,width:'40%',maxWidth:540,minWidth:340,maxHeight:'68%',padding:20,backgroundColor:'#171717',borderRadius:8,borderWidth:1,borderColor:'#333',elevation:18},header:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',marginBottom:12},title:{fontSize:24,fontWeight:'700',color:'#f5f5f5'},close:{width:38,height:38,alignItems:'center',justifyContent:'center',borderWidth:2,borderColor:'transparent',borderRadius:5},closeFocused:{borderColor:'#f5a20a'},emptyWrap:{minHeight:92,alignItems:'center',justifyContent:'center'},empty:{fontSize:17,color:'#a0a7b2'},list:{flexGrow:0},listContent:{gap:16,paddingTop:4},item:{gap:7},itemHeading:{flexDirection:'row',alignItems:'center',gap:12},itemTitle:{flex:1,minWidth:0,fontSize:15,fontWeight:'600',color:'#f5f5f5'},percent:{fontSize:14,color:'#f5f5f5'},track:{height:4,overflow:'hidden',borderRadius:3,backgroundColor:'#3c3c3c'},progress:{height:4,borderRadius:3,backgroundColor:'#f5a20a'},itemMeta:{flexDirection:'row',justifyContent:'space-between',gap:12},meta:{fontSize:12,color:'#999'}});
