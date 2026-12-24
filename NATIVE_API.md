@@ -39,4 +39,4 @@ The native catalog UI should use the existing `search-movie` / `search-tv` route
 
 ## Android TV setup
 
-This project uses the `react-native-tvos` fork and Android Leanback launcher category. Build/sign an Android TV APK or AAB from `PlixTV/`; no phone/iOS target is part of the app. Update the banner/icon assets in `PlixTV/android/app/src/main/res` before distribution.
+This project uses the `react-native-tvos` fork and Android Leanback launcher category. Build/sign an Android TV APK or AAB from `android/`; no phone/iOS target is part of the app. Update the banner/icon assets in `android/app/src/main/res` before distribution.
